@@ -84,15 +84,20 @@ class _MyHomePageState extends State<MyHomePage> {
             Text(
               recipe.imgLabel,
               style: const TextStyle(
-                fontSize: 20,
+                fontSize: 40,
                 fontWeight: FontWeight.bold,
-                fontFamily: 'Palatino',
+                fontFamily: 'Dokdo-Regular',
               ),
             ),
             const SizedBox(height: 14.0),
             Image(image: AssetImage(recipe.imgUrl)),
             const SizedBox(height: 14.0),
-            Text('I am Hungry')
+            Text('I am Hungry',
+                style: const TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                  fontFamily: 'Mogra-Regular',
+                )),
           ],
         ),
       ),

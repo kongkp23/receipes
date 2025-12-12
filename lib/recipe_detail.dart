@@ -9,7 +9,11 @@ class RecipeDetail extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
         appBar: AppBar(
-          title: Text('Recipe Detail'),
+          title: Text('Recipe Detail',
+              style: const TextStyle(
+                fontFamily: 'Dokdo-Regular',
+                fontSize: 30,
+              )) ,
         ),
         body: Center(
           child: Column(
@@ -19,16 +23,16 @@ class RecipeDetail extends StatelessWidget {
               Text(
                 recipe.imgLabel,
                 style: const TextStyle(
-                  fontSize: 20,
+                  fontSize: 40,
                   fontWeight: FontWeight.bold,
-                  fontFamily: 'Palatino',
+                  fontFamily: 'Dokdo-Regular',
                 ),
               ),
               Text( 
                 recipe.info,
                 style: const TextStyle(
-                  fontSize: 14,
-                  fontFamily: 'Palatino',
+                  fontSize: 18,
+                  fontFamily: 'Mogra-Regular',
                 ),
               )
 
