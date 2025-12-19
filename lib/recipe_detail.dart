@@ -1,9 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:receipes/Model/recipe.dart';
 
-class RecipeDetail extends StatelessWidget {
+class RecipeDetail extends StatefulWidget {
   final Recipe recipe;
-  const RecipeDetail({super.key, required this.recipe});
+  RecipeDetail({super.key, required this.recipe});
+  
+  
+  @override
+  State<StatefulWidget> createState() {
+    return _RecipeDetailState();
+  }
+}
+
+class _RecipeDetailState extends State<RecipeDetail> {
+  // Recipe get recipe => widget.recipe;
+  int servings = 1;
+  int sliderValue = 1;
 
   @override
   Widget build(BuildContext context) {
@@ -17,27 +29,58 @@ class RecipeDetail extends StatelessWidget {
         ),
         body: Center(
           child: Column(
-            children: <Widget>[
-              Image(image: AssetImage(recipe.imgUrl)),
-              const SizedBox(height: 14.0),
+            children: [
+              Image(image: AssetImage(widget.recipe.imgUrl)),
+              SizedBox(height: 14.0),
               Text(
-                recipe.imgLabel,
+                widget.recipe.imgLabel,
                 style: const TextStyle(
-                  fontSize: 40,
-                  fontWeight: FontWeight.bold,
-                  fontFamily: 'Dokdo-Regular',
+                  fontSize: 30,
+                  fontWeight: FontWeight.normal,
+                  fontFamily: 'Mogra-Regular',
                 ),
               ),
               Text( 
-                recipe.info,
+                widget.recipe.info,
                 style: const TextStyle(
-                  fontSize: 18,
+                  fontSize: 15,
+                  fontWeight: FontWeight.normal,
                   fontFamily: 'Mogra-Regular',
                 ),
-              )
+              ),
+              Expanded(child: Padding(
+                padding: const EdgeInsets.all(16.0),
+                child: ListView.builder(
+                  itemBuilder: (BuildContext context, int index) {
+                  final ingredient = widget.recipe.ingredients[index];
+                  final adjustedQuantity = ingredient.quantity * servings;
+                  return Text(
+                    '${adjustedQuantity * sliderValue} ${widget.recipe.ingredients[index].unit} ${widget.recipe.ingredients[index].name}',
+                    style: const TextStyle(
+                      fontSize: 16,
+                      fontFamily: 'Mogra-Regular',
+                    ),
+                  );
+                }, itemCount: widget.recipe.ingredients.length,),
+              )),
+              
 
-            ],
+              Slider(
+                min: 1, 
+                max: 10, 
+                divisions: 10,
+                label: '$sliderValue servings',
+                value: sliderValue.toDouble(),
+                onChanged: (newValue) {
+                  setState(() {
+                    sliderValue = newValue.round();
+                  });
+                },
+            ),
+            ] 
           ),
-        ));
+        )
+        );
   }
+  
 }
